@@ -1,0 +1,565 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Fira+Code:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    transition: background 0.5s ease;
+}
+
+/* Intro Screen */
+.intro-screen {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.intro-screen::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveBackground 20s linear infinite;
+}
+
+@keyframes moveBackground {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 50px); }
+}
+
+.intro-content {
+    z-index: 1;
+    text-align: center;
+}
+
+.intro-content h1 {
+    font-size: 3.5em;
+    margin-bottom: 20px;
+    animation: fadeInDown 1s ease;
+}
+
+.intro-content p {
+    font-size: 1.3em;
+    margin-bottom: 50px;
+    animation: fadeInUp 1s ease 0.3s both;
+}
+
+.path-choice {
+    display: flex;
+    gap: 40px;
+    animation: fadeInUp 1s ease 0.6s both;
+}
+
+.path-button {
+    padding: 30px 50px;
+    font-size: 1.3em;
+    border: none;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    position: relative;
+    overflow: hidden;
+}
+
+.path-button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.path-button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.bio-button {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+}
+
+.cs-button {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+}
+
+.path-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* Main Navigation */
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    padding: 20px 50px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    z-index: 1000;
+    display: none;
+}
+
+nav.show {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #667eea;
+}
+
+.theme-toggle {
+    padding: 10px 20px;
+    border: 2px solid #667eea;
+    background: transparent;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #667eea;
+    transition: all 0.3s;
+}
+
+.theme-toggle:hover {
+    background: #667eea;
+    color: white;
+}
+
+/* Main Content */
+.main-content {
+    display: none;
+    padding-top: 80px;
+}
+
+.main-content.show {
+    display: block;
+}
+
+section {
+    min-height: 100vh;
+    padding: 80px 50px;
+    transition: all 0.5s ease;
+}
+
+/* Bio Theme */
+body.bio-theme {
+    background: linear-gradient(135deg, #0d7377 0%, #14ffec 25%, #7cebc4 50%, #a8e6cf 75%, #c8f7dc 100%);
+    background-size: 400% 400%;
+    animation: gradientFlow 15s ease infinite;
+}
+
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.bio-theme section {
+    background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(200, 247, 220, 0.9) 50%,
+    rgba(178, 235, 242, 0.9) 100%);
+    backdrop-filter: blur(10px);
+    margin: 20px auto;
+    max-width: 1200px;
+    border-radius: 25px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+    box-shadow: 0 10px 40px rgba(13, 115, 119, 0.3),
+    0 0 0 3px rgba(20, 255, 236, 0.3);
+    overflow: hidden;
+}
+
+.bio-theme section::before {
+    content: '🧬';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 3em;
+    opacity: 0.1;
+    filter: drop-shadow(0 0 10px rgba(20, 255, 236, 0.5));
+}
+
+.bio-theme section::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #0d7377, #14ffec, #7cebc4, #14ffec, #0d7377);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+}
+
+.bio-theme h2 {
+    color: #0d7377;
+    border-left: 5px solid #14ffec;
+    padding-left: 20px;
+    text-shadow: 0 2px 8px rgba(20, 255, 236, 0.3);
+    position: relative;
+}
+
+.bio-theme h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 20px;
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, #14ffec, transparent);
+    border-radius: 2px;
+}
+
+/* CS Theme */
+body.cs-theme {
+    background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    font-family: 'Fira Code', 'Space Mono', 'Courier New', monospace;
+}
+
+.cs-theme section {
+    background: rgba(0,0,0,0.5);
+    margin: 20px auto;
+    max-width: 1200px;
+    border-radius: 15px;
+    border: 2px solid #00ff88;
+    box-shadow: 0 0 30px rgba(0,255,136,0.2);
+}
+
+.cs-theme h2 {
+    color: #00ff88;
+    font-family: 'Space Mono', 'Courier New', monospace;
+    border-left: 5px solid #00ff88;
+    padding-left: 20px;
+    text-shadow: 0 0 10px rgba(0,255,136,0.3);
+}
+
+.cs-theme section::before {
+    content: '</>';
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 3em;
+    opacity: 0.15;
+    color: #00ff88;
+    font-family: 'Space Mono', monospace;
+}
+
+/* Content Styling */
+h2 {
+    font-size: 2.2em;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.about-content {
+    display: flex;
+    gap: 50px;
+    align-items: center;
+}
+
+.profile-img {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5em;
+}
+
+.about-text {
+    flex: 1;
+    line-height: 1.8;
+}
+
+.experience-item, .project-item {
+    background: rgba(255,255,255,0.08);
+    padding: 25px;
+    margin: 15px 0;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    border-left: 3px solid transparent;
+}
+
+.bio-theme .experience-item,
+.bio-theme .project-item {
+    border-left-color: #4caf50;
+}
+
+.cs-theme .experience-item,
+.cs-theme .project-item {
+    border-left-color: #00ff88;
+}
+
+.experience-item:hover, .project-item:hover {
+    transform: translateX(10px);
+    background: rgba(255,255,255,0.12);
+}
+
+.experience-item h3, .project-item h3 {
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.date {
+    color: #888;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+/* Game Section */
+.game-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+#gameCanvas {
+    border: 3px solid #667eea;
+    border-radius: 10px;
+    display: block;
+    margin: 30px auto;
+    background: #000;
+    cursor: pointer;
+    max-width: 100%;
+    height: auto;
+}
+
+.game-info {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.game-score {
+    font-size: 2em;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.game-instructions {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+/* Mobile Controls */
+.mobile-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 20px auto;
+    max-width: 400px;
+}
+
+.control-row {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.control-btn {
+    width: 80px;
+    height: 80px;
+    font-size: 2em;
+    border: 3px solid #00ff88;
+    background: rgba(0, 255, 136, 0.2);
+    color: #00ff88;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+}
+
+.control-btn:active {
+    background: rgba(0, 255, 136, 0.5);
+    transform: scale(0.95);
+}
+
+.shoot-btn {
+    width: 200px;
+    font-size: 1.3em;
+    font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .path-choice {
+        flex-direction: column;
+    }
+
+    .about-content {
+        flex-direction: column;
+    }
+
+    nav {
+        padding: 15px 20px;
+        flex-wrap: wrap;
+    }
+
+    .nav-logo {
+        font-size: 1.2em;
+    }
+
+    .nav-links {
+        gap: 10px;
+        font-size: 0.85em;
+    }
+
+    .theme-toggle {
+        margin-top: 10px;
+        width: 100%;
+    }
+
+    section {
+        padding: 80px 20px;
+    }
+
+    h2 {
+        font-size: 2em;
+    }
+
+    .profile-img {
+        width: 150px;
+        height: 150px;
+        font-size: 3.5em;
+    }
+
+    .about-text {
+        font-size: 0.95em;
+    }
+
+    .experience-item, .project-item {
+        padding: 20px;
+    }
+
+    #gameCanvas {
+        width: 100%;
+        height: auto;
+        max-width: 100%;
+    }
+
+    .game-score {
+        font-size: 1.5em;
+    }
+
+    .control-btn {
+        width: 70px;
+        height: 70px;
+        font-size: 1.8em;
+    }
+
+    .shoot-btn {
+        width: 180px;
+        font-size: 1.2em;
+    }
+
+    .intro-content h1 {
+        font-size: 2.5em;
+    }
+
+    .intro-content p {
+        font-size: 1.1em;
+        padding: 0 20px;
+    }
+
+    .path-button {
+        padding: 20px 40px;
+        font-size: 1.1em;
+    }
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Confetti Animation */
+.confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    z-index: 9999;
+    animation: confettiFall linear forwards;
+    border-radius: 50%;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
